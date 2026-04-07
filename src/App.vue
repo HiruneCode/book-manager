@@ -26,6 +26,7 @@
  @toggle="toggleBook(book.id)"
  @delete="deleteBook(book.id)"
  @rate="rateBook(book.id, $event)"
+ @toggle-favorite="toggleFavorite(book.id)"
  />
  </div>
  </main>
@@ -56,7 +57,8 @@ const addBook = (bookData) => {
  id: Date.now(),
  ...bookData,
  completed: false,
- rating: 0
+ rating: 0,
+ favorite: false
  }
  books.value.push(newBook)
 }
@@ -68,6 +70,14 @@ const toggleBook = (id) => {
  if (!book.completed) {
  book.rating = 0
  }
+ }
+}
+
+// Переключение избранного
+const toggleFavorite = (id) => {
+ const book = books.value.find(b => b.id === id)
+ if (book) {
+ book.favorite = !book.favorite
  }
 }
 // Оценка книги
@@ -89,6 +99,7 @@ const filteredBooks = computed(() => {
  .filter(book => {
  if (currentFilter.value === 'unread') return !book.completed
  if (currentFilter.value === 'read') return book.completed
+ if (currentFilter.value === 'favorites') return book.favorite
  return true
  })
  .filter(book => {

@@ -24,6 +24,14 @@
  {{ book.completed ? 'Прочитано' : 'Отметить прочитанной' }}
  </button>
 
+ <button
+ @click="$emit('toggle-favorite')"
+ :class="['btn', 'btn-favorite', { favorite: book.favorite }]"
+ :title="book.favorite ? 'Удалить из избранных' : 'Добавить в избранные'"
+ >
+ {{ book.favorite ? '❤️' : '🤍' }}
+ </button>
+
  <button @click="$emit('delete')" class="btn btn-danger">
  ✕
  </button>
@@ -32,7 +40,7 @@
 </template>
 <script setup>
 defineProps(['book'])
-defineEmits(['toggle', 'delete', 'rate'])
+defineEmits(['toggle', 'delete', 'rate', 'toggle-favorite'])
 </script>
 <style scoped>
 .book-card {
@@ -114,5 +122,21 @@ defineEmits(['toggle', 'delete', 'rate'])
 }
 .btn-danger:hover {
  background: #da190b;
+}
+.btn-favorite {
+ background: #f0f0f0;
+ color: #999;
+ font-size: 1.2em;
+ padding: 8px 10px;
+}
+.btn-favorite:hover {
+ background: #e8e8e8;
+}
+.btn-favorite.favorite {
+ background: #ffe0e0;
+ color: #e91e63;
+}
+.btn-favorite.favorite:hover {
+ background: #ffc4d6;
 }
 </style>

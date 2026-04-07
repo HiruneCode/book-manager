@@ -33,7 +33,8 @@ const searchQuery = defineModel('searchQuery')
 const filterOptions = [
  { value: 'all', label: 'Все' },
  { value: 'unread', label: 'Непрочитанные' },
- { value: 'read', label: 'Прочитанные' }
+ { value: 'read', label: 'Прочитанные' },
+ { value: 'favorites', label: 'Избранные' }
 ]
 const total = computed(() => props.books.length)
 const completed = computed(() => props.books.filter(b => b.completed).length)
